@@ -1,0 +1,73 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_tts/flutter_tts.dart';
+
+void main() {
+  runApp(MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Text To Speech',
+      home: TextToSpeechScreen(),
+    );
+  }
+}
+
+class TextToSpeechScreen extends StatefulWidget {
+  @override
+  _TextToSpeechScreenState createState() => _TextToSpeechScreenState();
+}
+
+class _TextToSpeechScreenState extends State<TextToSpeechScreen> {
+
+  FlutterTts flutterTts = FlutterTts();
+  TextEditingController textController = TextEditingController();
+
+  speak() async {
+    await flutterTts.speak(textController.text);
+  }
+
+  stop() async {
+    await flutterTts.stop();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text("Text To Speech"),
+      ),
+      body: Padding(
+        padding: EdgeInsets.all(20),
+        child: Column(
+          children: [
+
+            TextField(
+              controller: textController,
+              decoration: InputDecoration(
+                labelText: "Enter Text",
+                border: OutlineInputBorder(),
+              ),
+            ),
+
+            SizedBox(height: 20),
+
+            ElevatedButton(
+              onPressed: speak,
+              child: Text("Speak"),
+            ),
+
+            SizedBox(height: 10),
+
+            ElevatedButton(
+              onPressed: stop,
+              child: Text("Stop"),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
